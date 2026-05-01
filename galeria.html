@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería - Arena Coliseo</title>
+  <link rel="stylesheet" href="estilos.css">
+	<!-- Librería de iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Encabezado con logo y menú -->
+  <header>
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Arena Coliseo">
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="cartelera.html">CARTELERA</a></li>
+        <li><a href="historia.html">HISTORIA Y PATRIMONIO</a></li>
+        <li><a href="visitanos.html">VISÍTANOS</a></li>
+        <li><a href="galeria.html">GALERÍA</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <section class="galeria">
+      <h1>Galería</h1>
+
+      <!-- Slider -->
+      <div class="slider">
+        <div class="slides">
+          <img src="img/galeria1.jpeg" alt="Imagen 1">
+          <img src="img/galeria2.jpeg" alt="Imagen 2">
+          <img src="img/galeria3.jpg" alt="Imagen 3">
+          <img src="img/galeria4.jpg" alt="Imagen 4">
+		<img src="img/galeria5.webp" alt="Imagen 5">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+  <a href="contacto.html" class="btn-contacto">CONTACTO</a>
+  <p>República de Perú 77, Cuauhtémoc, 06010 Ciudad de México, CDMX</p>
+</footer>
+
+
+  <!-- Script para slider -->
+  <script>
+    const slides = document.querySelectorAll('.slides img');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.style.display = idx === i ? 'block' : 'none';
+      });
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    });
+
+    document.querySelector('.next').addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    });
+
+    // Slider automático cada 5 segundos
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 5000);
+
+    // Mostrar la primera imagen al cargar
+    showSlide(index);
+  </script>
+</body>
+</html>

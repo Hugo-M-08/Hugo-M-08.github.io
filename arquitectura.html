@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Arquitectura - Arena Coliseo</title>
+  <link rel="stylesheet" href="estilos.css">
+	<!-- Librería de iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Encabezado con logo y menú -->
+  <header>
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Arena Coliseo">
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="cartelera.html">CARTELERA</a></li>
+        <li><a href="historia.html">HISTORIA Y PATRIMONIO</a></li>
+        <li><a href="visitanos.html">VISÍTANOS</a></li>
+        <li><a href="galeria.html">GALERÍA</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <section class="arquitectura">
+      <h1>Arquitectura</h1>
+
+      <!-- Botones a otras páginas -->
+      <div class="botones-historia">
+        <a href="historia.html" class="btn-historia">Historia del Recinto</a>
+        <a href="leyendas.html" class="btn-historia">Leyendas</a>
+      </div>
+
+      <!-- Contenido principal con texto y slider -->
+      <div class="contenido-arquitectura">
+        <div class="texto">
+          <p>
+            Diseñada en la década de los 40, la Arena Coliseo rompió con los paradigmas de la construcción deportiva.
+            Su estructura circular y la inclinación de sus gradas le dieron el sobrenombre de "El Embudo de la Lagunilla",
+            garantizando visibilidad total para los más de 6,500 espectadores. Fue pionera en modernidad al contar con
+            iluminación y aire acondicionado, convirtiéndose en un ícono arquitectónico del Centro Histórico.
+          </p>
+        </div>
+        <div class="slider">
+          <div class="slides">
+            <img src="img/arquitectura1.jpg" alt="Vista interior Arena Coliseo">
+            <img src="img/arquitectura2.jpg" alt="Fachada Arena Coliseo">
+            <img src="img/arquitectura3.jpg" alt="Gradas Arena Coliseo">
+          </div>
+          <button class="prev">&#10094;</button>
+          <button class="next">&#10095;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+  <a href="contacto.html" class="btn-contacto">CONTACTO</a>
+  <p>República de Perú 77, Cuauhtémoc, 06010 Ciudad de México, CDMX</p>
+</footer>
+
+
+  <!-- Script para slider -->
+  <script>
+    const slides = document.querySelectorAll('.slides img');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.style.display = idx === i ? 'block' : 'none';
+      });
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    });
+
+    document.querySelector('.next').addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    });
+
+    // Slider automático cada 5 segundos
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 5000);
+
+    // Mostrar la primera imagen al cargar
+    showSlide(index);
+  </script>
+</body>
+</html>

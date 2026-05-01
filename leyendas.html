@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Leyendas - Arena Coliseo</title>
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Librería de iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Ajustes para slider con texto */
+    .slider-contenedor {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .slider {
+      flex: 1;
+      position: relative;
+      max-width: 500px;
+    }
+
+    .slides img {
+      width: 100%;
+      border: 3px solid gold;
+      display: none;
+    }
+
+    .texto-slider {
+      flex: 1;
+      color: white;
+      font-size: 18px;
+      text-align: justify;
+    }
+
+    .texto-slider span {
+      color: gold; /* nombre del luchador en dorado */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado con logo y menú -->
+  <header>
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Arena Coliseo">
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="cartelera.html">CARTELERA</a></li>
+        <li><a href="historia.html">HISTORIA Y PATRIMONIO</a></li>
+        <li><a href="visitanos.html">VISÍTANOS</a></li>
+        <li><a href="galeria.html">GALERÍA</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <section class="leyendas">
+      <h1>Leyendas</h1>
+
+      <!-- Botones a otras páginas -->
+      <div class="botones-historia">
+        <a href="historia.html" class="btn-historia">Historia del Recinto</a>
+        <a href="arquitectura.html" class="btn-historia">Arquitectura</a>
+      </div>
+
+      <!-- Contenido principal con slider + texto -->
+      <div class="contenido-leyendas">
+        <div class="slider-contenedor">
+          <!-- Slider -->
+          <div class="slider">
+            <div class="slides">
+              <img src="img/leyenda1.jpg" alt="El Santo" data-text="<span>El Santo:</span> Roberto Rodolfo Guzmán Huerta Muñoz (Tulancingo, Hidalgo, 23 de septiembre de 1917-Ciudad de México, 5 de febrero de 1984), conocido como El Santo, fue un luchador profesional y actor mexicano. También apodado como El enmascarado de plata, es uno de los luchadores más famosos de México y el mundo, además de ser uno de los íconos en la cultura mexicana del siglo XX.
+
+			Como luchador peleó de 1942 a 1982, periodo de cuatro décadas en el que nunca fue desenmascarado. Desde los años 50 en México era un héroe popular y un símbolo de la justicia para las personas, ya que su personaje trascendió el ámbito de la lucha libre y se transformó en un superhéroe al lograr un manejo muy hábil de su imagen en diversos medios masivos. Pero El Santo se convirtió en un referente mediático internacional debido a su incursión en el cine en 1958, protagonizando 52 filmes en los cuales peleó contra distintos enemigos como hombres lobo, mujeres vampiro y extraterrestres.">
+              <img src="img/leyenda2.jpg" alt="Blue Demon" data-text="<span>Blue Demon:</span> Alejandro Muñoz Moreno (García, Nuevo León, 24 de abril de 1922-Ciudad de México, 16 de diciembre de 2000), conocido como Blue Demon, fue un luchador profesional y actor mexicano.
+
+A lo largo de su carrera, Muñoz estuvo invicto en las Luchas de apuestas y se retiró sin exponer su rostro al público; Más tarde sería enterrado con su característica máscara azul y plateada. En su trayectoria luchística que abarcaría cuatro décadas, ganó el Campeonato Mundial de Peso Welter de la NWA dos veces, el Campeonato Nacional de Peso Welter tres veces y el Campeonato Nacional de Parejas con su compañero de equipo Black Shadow. También ganó la cabellera de Cavernario Galindo; y las máscaras de Espectro II, Matemático, y del Rayo de Jalisco.
+
+Fue elegido para el Salón de la Fama del Wrestling Observer Newsletter en 1996 como parte de la selección inaugural.[">
+              <img src="img/leyenda3.jpg" alt="Kemonito" data-text="<span>Kemonito:</span> Jesús Juárez Rosales (Guadalajara, Jalisco, 3 de julio de 1967), conocido como KeMonito, es un mánager de lucha libre profesional mexicano. Es conocido por haber trabajado para la empresa Consejo Mundial de Lucha Libre (CMLL). Su personaje, KeMonito, se convirtió en un ícono para la lucha libre profesional mexicana. Antes de utilizar este último nombre, fue Alushe, mánager del luchador Tinieblas, y también se presentó como Duende Maya, y El Centavito.
+
+Fuera de la lucha libre, ha participado en algunos programas de televisión como Las Aventuras de Capulina, Odisea Burbujas e Incógnito, y también a colaborado con compañías como Grupo Bimbo y Netflix.
+
+En 2023, protagonizó el cortometraje autobiográfico, Kemonito: La última caída.">
+              <img src="img/leyenda4.jpg" alt="Mistico" data-text="<span>Mistico:</span> Ignacio Uribe Alvirde (Cuauhtémoc, Ciudad de México; 22 de diciembre de 1982) es un luchador profesional mexicano conocido por su trabajo en México en el Consejo Mundial de Lucha Libre (CMLL), donde alcanzó el estatus de estrella nacional con el nombre de Místico desde 2004 a 2010. Entre el 2011 y principios del 2014 trabajó en la WWE bajo el nombre de Sin Cara blue/azul.">
+            </div>
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+          </div>
+
+          <!-- Texto dinámico -->
+          <div class="texto-slider" id="texto-slider">
+            <span>El Santo:</span> ícono máximo de la lucha libre mexicana, símbolo cultural que trascendió generaciones.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="contacto.html" class="btn-contacto">CONTACTO</a>
+    <p>República de Perú 77, Cuauhtémoc, 06010 Ciudad de México, CDMX</p>
+  </footer>
+
+  <!-- Script para slider -->
+  <script>
+  const slides = document.querySelectorAll('.slides img');
+  const textoSlider = document.getElementById('texto-slider');
+  let index = 0;
+
+  function showSlide(i) {
+    slides.forEach((slide, idx) => {
+      slide.style.display = idx === i ? 'block' : 'none';
+    });
+    textoSlider.innerHTML = slides[i].getAttribute('data-text');
+  }
+
+  // Botón anterior
+  document.querySelector('.prev').addEventListener('click', () => {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+  });
+
+  // Botón siguiente
+  document.querySelector('.next').addEventListener('click', () => {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  });
+
+  // Slider automático cada 5 segundos
+  setInterval(() => {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  }, 5000);
+
+  // Mostrar la primera imagen y texto al cargar
+  showSlide(index);
+</script>

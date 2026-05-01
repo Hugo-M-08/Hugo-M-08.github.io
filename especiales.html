@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eventos Especiales - Arena Coliseo</title>
+  <link rel="stylesheet" href="estilos.css">
+	<!-- Librería de iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Encabezado con logo y menú -->
+  <header>
+    <div class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Arena Coliseo">
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="cartelera.html">CARTELERA</a></li>
+        <li><a href="historia.html">HISTORIA Y PATRIMONIO</a></li>
+        <li><a href="visitanos.html">VISÍTANOS</a></li>
+        <li><a href="galeria.html">GALERÍA</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <section class="eventos-especiales">
+      <h1>Eventos Especiales</h1>
+      <div class="slider">
+        <div class="slides">
+          <img src="img/especial1.jpg" alt="Evento especial 1">
+          <img src="img/especial2.jpg" alt="Evento especial 2">
+          <img src="img/especial3.jpg" alt="Evento especial 3">
+        </div>
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+      </div>
+      <p>
+        Vive la emoción de los eventos especiales en la Arena Coliseo. Cada función reúne a los mejores luchadores y espectáculos únicos que marcan la historia de la lucha libre mexicana.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+  <a href="contacto.html" class="btn-contacto">CONTACTO</a>
+  <p>República de Perú 77, Cuauhtémoc, 06010 Ciudad de México, CDMX</p>
+</footer>
+
+
+  <!-- Script para el slider -->
+  <script>
+    const slides = document.querySelectorAll('.slides img');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach((slide, idx) => {
+        slide.style.display = idx === i ? 'block' : 'none';
+      });
+    }
+
+    document.querySelector('.prev').addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    });
+
+    document.querySelector('.next').addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    });
+
+    // Slider automático cada 5 segundos
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }, 5000);
+
+    // Mostrar la primera imagen al cargar
+    showSlide(index);
+  </script>
+</body>
+</html>
